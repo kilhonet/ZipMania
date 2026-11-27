@@ -1,12 +1,12 @@
 # ZipMania
 
-**Un archiveur gratuit pour Windows, rapide et léger, qui ouvre plus de 50 formats et compresse en 7Z · ZIP · TAR.**
+**Un archiveur gratuit pour Windows et macOS, rapide et léger, qui ouvre plus de 50 formats et compresse en 7Z · ZIP · TAR.**
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · Français
 
 > Ce document est une traduction. En cas de divergence, la [version coréenne](README.ko.md) fait foi.
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-0078D4)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64%20%7C%20macOS%2012%2B-0078D4)
 ![License](https://img.shields.io/badge/license-Freeware-brightgreen)
 ![Source](https://img.shields.io/badge/source-Apache%202.0-lightgrey)
 [![Download](https://img.shields.io/badge/download-kilho.net-orange)](https://down.kilho.net/zipmania?lang=fr)
@@ -34,7 +34,8 @@ Le menu contextuel de l'Explorateur propose des actions en un clic comme « Extr
 - **Nettoyage après compression** — vérifie l'archive une fois terminée et ne supprime les originaux que si elle passe le test.
 - **Menu contextuel de l'Explorateur** — Extraire ici, Extraire vers *nom*, Compresser en *nom*.zip, Compresser chacun séparément, Extraire chacun dans son dossier.
 - **Ligne de commande** — `zm.exe` (console) et `ZipMania.exe` (fenêtre de progression) pour compresser, extraire, lister et tester. Accepte la syntaxe d'options de 7-Zip et de Bandizip.
-- **Thème clair/sombre, 9 langues** — suit Windows par défaut, ou choisissez le vôtre.
+- **9 thèmes, 23 langues** — Clair · Sombre, plus Lavande · Menthe · Sépia · Rose · Minuit · Forêt. Suit Windows par défaut, ou choisissez le vôtre.
+- **Encodage des noms de fichiers** — les archives ZIP · EGG · ALZ dont les noms utilisent un ancien encodage s'affichent automatiquement dans la bonne langue, et vous pouvez aussi choisir l'encodage dans la barre d'état.
 
 ## Téléchargement / Installation
 
@@ -42,8 +43,11 @@ Le menu contextuel de l'Explorateur propose des actions en un clic comme « Extr
 |---|---|
 | Installateur | [Télécharger](https://down.kilho.net/zipmania?lang=fr) |
 | Portable (ZIP) | [Télécharger](https://down.kilho.net/zipmania?lang=fr&nosetup) |
+| macOS (dmg) | [Télécharger](https://down.kilho.net/zipmania?lang=fr&mac) |
 
-ZipMania peut être utilisé en version portable : décompressez-le où vous voulez et lancez `ZipMania.exe`. Les réglages sont enregistrés dans `settings.toml` à côté de l'exécutable, ils vous suivent donc sur une clé USB.
+ZipMania peut être utilisé en version portable : décompressez-le où vous voulez et lancez `ZipMania.exe`. Les réglages sont enregistrés à côté de l'exécutable, ils vous suivent donc sur une clé USB.
+
+Sur macOS, ouvrez le dmg et faites glisser ZipMania dans le dossier Applications. Les écrans et les fonctions sont presque identiques ; à la place du menu contextuel de l'Explorateur, vous utilisez les actions rapides du Finder (**Compresser avec ZipMania** · **Extraire avec ZipMania**), et les associations de fichiers se règlent dans **Lire les informations** du Finder. L'analyse de sécurité et la ligne de commande s'utilisent avec la version Windows.
 
 ## Utilisation
 
@@ -76,7 +80,7 @@ Pour le faire directement depuis l'Explorateur, utilisez le menu contextuel — 
 | **Vérifier** | Contrôler si l'archive est endommagée (CRC) |
 | **Analyser** | Analyser les fichiers internes avec l'antivirus de Windows (fichiers de moins de 10 Mo) |
 | **Vue à plat** | Afficher tous les fichiers dans une seule liste avec leur chemin complet, sans dossiers |
-| **Paramètres** | Thème, langue, réglages d'extraction, associations de fichiers, menu de l'Explorateur |
+| **Paramètres** | Thème, langue, menu contextuel, réglages d'extraction, associations de fichiers |
 
 - **Arborescence (en haut à gauche)** — cliquez sur un dossier pour afficher ses fichiers à droite.
 - **Aperçu (en bas à gauche)** — apparaît lorsqu'un seul fichier image est sélectionné.
@@ -90,7 +94,7 @@ Pour le faire directement depuis l'Explorateur, utilisez le menu contextuel — 
 Faites un clic droit sur une archive pour voir les entrées ZipMania.
 - **Extraire ici** — extrait dans le dossier de l'archive sans rien demander. Activez **Fermer la fenêtre** dans la fenêtre de progression pour qu'elle se ferme dès la fin.
 - **Extraire vers « nom »** — crée un nouveau dossier au nom de l'archive et y extrait le contenu. Idéal pour les archives contenant beaucoup de fichiers.
-- **Extraire avec ZipMania…** — ouvre la fenêtre où vous choisissez la destination et les options.
+- **Extraire avec ZipMania** — ouvre la fenêtre où vous choisissez la destination et les options.
 - **Ouvrir avec ZipMania** — pour regarder le contenu d'abord.
 
 Avec **plusieurs archives sélectionnées**, **Extraire ici** les extrait l'une après l'autre, et **Extraire chacun dans son dossier** place chaque archive dans un dossier portant son nom.
@@ -156,25 +160,31 @@ Cliquez sur **[Vérifier]** : le CRC attendu et le CRC réel de chaque fichier s
 La question est posée pour chaque fichier : **Écraser** · **Ignorer** · **Renommer**. Activez **Appliquer à tous les fichiers restants** pour réutiliser la même réponse.
 
 **L'extraction a éparpillé des fichiers dans le dossier**
-**Créer un sous-dossier au nom de l'archive** est activé par défaut, les fichiers vont donc dans un dossier portant le nom de l'archive. Pour extraire directement, désactivez-le dans la fenêtre **Extraire** ou dans **Paramètres → Extraction**, ou utilisez **Extraire ici** de l'Explorateur.
+**Créer un sous-dossier au nom de l'archive** est activé par défaut, les fichiers vont donc dans un dossier portant le nom de l'archive. Pour extraire directement, désactivez-le dans la fenêtre **Extraire** ou dans **Paramètres → Compression**, ou utilisez **Extraire ici** de l'Explorateur.
 
 **Supprimer l'archive et ouvrir le dossier une fois terminé**
-Dans **Paramètres → Extraction**, activez **Supprimer l'archive après une extraction réussie**, **Ouvrir le dossier de destination après l'extraction** et **Fermer la fenêtre d'extraction après l'extraction**. Ces options se changent aussi à chaque fois dans la fenêtre Extraire. L'archive n'est supprimée que si l'extraction a réussi.
+Dans **Paramètres → Compression**, activez **Supprimer l'archive après une extraction réussie**, **Ouvrir le dossier de destination après l'extraction** et **Fermer la fenêtre d'extraction après l'extraction**. Ces options se changent aussi à chaque fois dans la fenêtre Extraire. L'archive n'est supprimée que si l'extraction a réussi.
 
 **Ouvrir les archives dans ZipMania par double-clic**
-Cochez les extensions dans **Paramètres → Association de fichiers**. Si un autre programme possède déjà une extension, **[Non appliqué]** s'affiche ; cliquez dessus pour ouvrir le sélecteur d'applications par défaut de Windows et choisir ZipMania. Lorsque ZipMania ouvre une archive et affiche en haut « Faire de ZipMania l'application par défaut pour les fichiers … ? », vous pouvez changer directement là.
+Cochez les extensions dans **Paramètres → Associations**. Si un autre programme possède déjà une extension, **[Non appliqué]** s'affiche ; cliquez dessus pour ouvrir le sélecteur d'applications par défaut de Windows et choisir ZipMania. **[Ouvrir les paramètres des applications par défaut de Windows]** permet aussi de choisir directement dans les Paramètres Windows. Lorsque ZipMania ouvre une archive et affiche en haut « Faire de ZipMania l'application par défaut pour les fichiers … ? », vous pouvez changer directement là.
 
 **ZipMania n'apparaît pas dans le menu contextuel**
-Dans **Paramètres → Menu de l'Explorateur**, activez **Ajouter compresser/extraire de ZipMania au menu contextuel de l'Explorateur**. Sous Windows 11, il apparaît dans le menu principal ; si vous ne le voyez pas, regardez sous **Afficher plus d'options** (Maj+F10).
+Dans **Paramètres → Général**, activez **Utiliser le menu contextuel**. Sous Windows 11, il apparaît dans le menu principal ; si vous ne le voyez pas, regardez sous **Afficher plus d'options** (Maj+F10).
+
+**Raccourcir le menu contextuel**
+Dans **Paramètres → Général**, réglez **Style du menu contextuel** sur **En cascade** pour regrouper les éléments de ZipMania dans un sous-menu ZipMania. Par défaut, **À plat** affiche les éléments directement dans le menu. (Sous Windows 11, cela s'applique au menu **Afficher plus d'options**.)
 
 **Ouvrir le dossier de l'archive / supprimer l'archive**
 Faites un clic droit sur un espace vide de la liste pour **Ouvrir le dossier contenant** et **Supprimer l'archive**. Après avoir vérifié le contenu, vous pouvez supprimer une archive devenue inutile sans quitter ZipMania.
+
+**Les noms de fichiers d'une archive créée dans un autre pays s'affichent mal**
+Pour les archives ZIP · EGG · ALZ dont les noms utilisent un ancien encodage, ZipMania détecte automatiquement la langue des noms. S'ils restent difficiles à lire, choisissez Coréen · Japonais · Chinois simplifié · Chinois traditionnel · Europe occidentale (DOS) · Cyrillique (DOS) · Thaï · Unicode (UTF-8) dans **Encodage des noms de fichiers** de la barre d'état. La liste s'affiche de nouveau dans cet encodage, et les fichiers sont extraits sous ces noms. Ce choix n'apparaît que pour ce type d'archive.
 
 **Piloter la liste au clavier**
 Flèches · Page Haut/Bas · Début/Fin pour se déplacer, Maj pour une plage, Ctrl+clic pour ajouter des éléments un à un, **Ctrl+A** pour tout sélectionner, Entrée pour entrer dans un dossier ou ouvrir un fichier, Échap pour fermer la boîte de mot de passe ou de rapport.
 
 **Mode sombre et langue**
-Les deux suivent Windows par défaut. Dans **Paramètres → Général**, choisissez le thème (Système · Clair · Sombre) et la langue (한국어 · English · 日本語 · 中文 · Русский · Italiano · Français · Español · العربية) ; les changements s'appliquent immédiatement. Le menu de l'Explorateur utilise la même langue.
+Les deux suivent Windows par défaut. Dans **Paramètres → Général**, choisissez le thème (Système · Clair · Sombre · Lavande · Menthe · Sépia · Rose · Minuit · Forêt) et la langue (한국어 · English · 日本語 · 简体中文 · 繁體中文 · Deutsch · Français · Español · Italiano · Русский · العربية et d'autres, 23 au total) ; les changements s'appliquent immédiatement. Le menu de l'Explorateur utilise la même langue.
 
 **Scripts de sauvegarde et Total Commander**
 Deux exécutables sont fournis.
@@ -220,22 +230,24 @@ Tout se règle dans **Paramètres** (bouton le plus à droite de la barre) et s'
 
 | Catégorie | Élément | Par défaut |
 |---|---|---|
-| Général | Thème (Système · Clair · Sombre) | Système |
-| Général | Langue (Système + 9 langues) | Système |
-| Extraction | Créer un sous-dossier au nom de l'archive | Activé |
-| Extraction | Supprimer l'archive après une extraction réussie | Désactivé |
-| Extraction | Ouvrir le dossier de destination après l'extraction | Désactivé |
-| Extraction | Fermer la fenêtre d'extraction après l'extraction | Désactivé |
-| Association de fichiers | Extensions ouvertes dans ZipMania par double-clic (zip · 7z · rar · tar · gz · tgz · bz2 · xz · egg · alz · cbz) | Associées par l'installateur |
-| Menu de l'Explorateur | Ajouter compresser/extraire de ZipMania au menu contextuel de l'Explorateur | Activé par l'installateur |
+| Général | Thème (Système · Clair · Sombre · Lavande · Menthe · Sépia · Rose · Minuit · Forêt) | Système |
+| Général | Langue (Système + 23 langues) | Système |
+| Général | Style du menu contextuel (À plat · En cascade) | À plat |
+| Général | Utiliser le menu contextuel | Activé par l'installateur |
+| Compression | Créer un sous-dossier au nom de l'archive | Activé |
+| Compression | Supprimer l'archive après une extraction réussie | Désactivé |
+| Compression | Ouvrir le dossier de destination après l'extraction | Désactivé |
+| Compression | Fermer la fenêtre d'extraction après l'extraction | Désactivé |
+| Associations | Extensions ouvertes dans ZipMania par double-clic (zip · 7z · rar · tar · gz · tgz · bz2 · xz · egg · alz · cbz) | Associées par l'installateur |
 
-Les cases **Fermer la fenêtre** et **Ouvrir le dossier** des fenêtres Nouvelle archive et Extraire mémorisent votre dernier choix.
+Les cases **Fermer la fenêtre** et **Ouvrir le dossier** des fenêtres Nouvelle archive et Extraire mémorisent votre dernier choix. **À propos** affiche la version et les licences open source.
 
 ## Configuration requise
 
 - Windows 10 ou Windows 11, **64 bits**
+- Ou macOS 12 ou version ultérieure (Intel · Apple Silicon)
 - Aucun runtime ni composant supplémentaire n'est nécessaire.
-- Internet n'est utilisé que pour vérifier l'existence d'une nouvelle version. La compression et l'extraction fonctionnent hors ligne.
+- La compression et l'extraction fonctionnent hors ligne.
 
 ## Mises à jour
 

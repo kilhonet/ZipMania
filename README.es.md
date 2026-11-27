@@ -1,12 +1,12 @@
 # ZipMania
 
-**Un compresor gratuito para Windows, rápido y ligero, que abre más de 50 formatos y comprime en 7Z · ZIP · TAR.**
+**Un compresor gratuito para Windows y macOS, rápido y ligero, que abre más de 50 formatos y comprime en 7Z · ZIP · TAR.**
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · Español · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md)
 
 > Este documento es una traducción. Si hay alguna diferencia, prevalece la [versión en coreano](README.ko.md).
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-0078D4)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64%20%7C%20macOS%2012%2B-0078D4)
 ![License](https://img.shields.io/badge/license-Freeware-brightgreen)
 ![Source](https://img.shields.io/badge/source-Apache%202.0-lightgrey)
 [![Download](https://img.shields.io/badge/download-kilho.net-orange)](https://down.kilho.net/zipmania?lang=es)
@@ -34,7 +34,8 @@ El menú contextual del Explorador ofrece acciones de un clic como «Extraer aqu
 - **Limpieza tras comprimir** — verifica el archivo al terminar y elimina los originales solo si supera la prueba.
 - **Menú contextual del Explorador** — Extraer aquí, Extraer en *nombre*, Comprimir en *nombre*.zip, Comprimir cada uno por separado, Extraer cada uno en su carpeta.
 - **Línea de comandos** — `zm.exe` (consola) y `ZipMania.exe` (ventana de progreso) para comprimir, extraer, listar y probar. Acepta la sintaxis de opciones de 7-Zip y de Bandizip.
-- **Tema claro/oscuro, 9 idiomas** — sigue a Windows por defecto, o elige el tuyo.
+- **9 temas, 23 idiomas** — Claro · Oscuro y además Lavanda · Menta · Sepia · Rosa · Medianoche · Bosque. Sigue a Windows por defecto, o elige el tuyo.
+- **Codificación de nombres de archivo** — los ZIP · EGG · ALZ con nombres en codificaciones antiguas se muestran en el idioma correcto automáticamente, y también puedes elegir la codificación en la barra de estado.
 
 ## Descarga / Instalación
 
@@ -42,8 +43,11 @@ El menú contextual del Explorador ofrece acciones de un clic como «Extraer aqu
 |---|---|
 | Instalador | [Descargar](https://down.kilho.net/zipmania?lang=es) |
 | Portátil (ZIP) | [Descargar](https://down.kilho.net/zipmania?lang=es&nosetup) |
+| macOS (dmg) | [Descargar](https://down.kilho.net/zipmania?lang=es&mac) |
 
-ZipMania puede usarse como aplicación portátil: descomprime en cualquier lugar y ejecuta `ZipMania.exe`. La configuración se guarda en `settings.toml` junto al ejecutable, así que viaja contigo en una memoria USB.
+ZipMania puede usarse como aplicación portátil: descomprime en cualquier lugar y ejecuta `ZipMania.exe`. La configuración se guarda junto al ejecutable, así que viaja contigo en una memoria USB.
+
+En macOS, abre el dmg y arrastra ZipMania a la carpeta Aplicaciones. Las pantallas y funciones son casi las mismas; en lugar del menú contextual del Explorador se usan las Acciones rápidas del Finder (**Comprimir con ZipMania** · **Extraer con ZipMania**), y las asociaciones de archivos se configuran en **Obtener información** del Finder. El análisis de seguridad y la línea de comandos se usan en la versión de Windows.
 
 ## Uso
 
@@ -76,7 +80,7 @@ Para hacerlo directamente desde el Explorador, usa el menú contextual — consu
 | **Verificar** | Comprobar si el archivo está dañado (CRC) |
 | **Analizar** | Analizar los archivos internos con el antivirus de Windows (archivos de menos de 10 MB) |
 | **Vista plana** | Mostrar todos los archivos en una sola lista con su ruta completa, sin carpetas |
-| **Configuración** | Tema, idioma, valores de extracción, asociaciones de archivos, menú del Explorador |
+| **Configuración** | Tema, idioma, menú contextual, valores de extracción, asociaciones de archivos |
 
 - **Árbol de carpetas (arriba a la izquierda)** — haz clic en una carpeta para ver sus archivos a la derecha.
 - **Vista previa (abajo a la izquierda)** — aparece al seleccionar un único archivo de imagen.
@@ -90,7 +94,7 @@ Para hacerlo directamente desde el Explorador, usa el menú contextual — consu
 Haz clic derecho en un archivo comprimido para ver las entradas de ZipMania.
 - **Extraer aquí** — extrae en la carpeta del propio archivo sin preguntar. Activa **Cerrar ventana** en la ventana de progreso para que se cierre en cuanto termine.
 - **Extraer en «nombre»** — crea una carpeta nueva con el nombre del archivo y extrae dentro. Ideal para archivos con muchos elementos.
-- **Extraer con ZipMania…** — abre la ventana donde eliges el destino y las opciones.
+- **Extraer con ZipMania** — abre la ventana donde eliges el destino y las opciones.
 - **Abrir con ZipMania** — mira primero el contenido.
 
 Con **varios archivos seleccionados**, **Extraer aquí** los extrae uno tras otro, y **Extraer cada uno en su carpeta** coloca cada archivo en una carpeta con su propio nombre.
@@ -156,25 +160,31 @@ Pulsa **[Verificar]**: se comparan el CRC esperado y el real de cada archivo y s
 Se pregunta por cada archivo: **Sobrescribir** · **Omitir** · **Renombrar**. Activa **Aplicar a todos los archivos restantes** para usar la misma respuesta con el resto.
 
 **La extracción dispersó archivos por toda la carpeta**
-**Crear una subcarpeta con el nombre del archivo** está activado por defecto, así que los archivos van a una carpeta con el nombre del archivo comprimido. Para extraer directamente, desactívalo en la ventana **Extraer** o en **Configuración → Extracción**, o usa **Extraer aquí** del Explorador.
+**Crear una subcarpeta con el nombre del archivo** está activado por defecto, así que los archivos van a una carpeta con el nombre del archivo comprimido. Para extraer directamente, desactívalo en la ventana **Extraer** o en **Configuración → Compresión**, o usa **Extraer aquí** del Explorador.
 
 **Borrar el archivo y abrir la carpeta al terminar**
-En **Configuración → Extracción** activa **Eliminar el archivo tras una extracción correcta**, **Abrir la carpeta de destino tras extraer** y **Cerrar la ventana de extracción tras extraer**. También se pueden cambiar en la ventana Extraer cada vez. El archivo se elimina solo si la extracción fue correcta.
+En **Configuración → Compresión** activa **Eliminar el archivo tras una extracción correcta**, **Abrir la carpeta de destino tras extraer** y **Cerrar la ventana de extracción tras extraer**. También se pueden cambiar en la ventana Extraer cada vez. El archivo se elimina solo si la extracción fue correcta.
 
 **Hacer que el doble clic abra los archivos en ZipMania**
-Marca las extensiones en **Configuración → Asociación de archivos**. Si otro programa ya posee una extensión, se muestra **[No aplicado]**; haz clic para abrir el selector de aplicaciones predeterminadas de Windows y elegir ZipMania. Cuando ZipMania abre un archivo y muestra arriba «¿Hacer de ZipMania la aplicación predeterminada para los archivos …?», puedes cambiarlo ahí mismo.
+Marca las extensiones en **Configuración → Asociaciones**. Si otro programa ya posee una extensión, se muestra **[No aplicado]**; haz clic para abrir el selector de aplicaciones predeterminadas de Windows y elegir ZipMania. **[Abrir la configuración de aplicaciones predeterminadas de Windows]** te permite elegir directamente en la Configuración de Windows. Cuando ZipMania abre un archivo y muestra arriba «¿Hacer de ZipMania la aplicación predeterminada para los archivos …?», puedes cambiarlo ahí mismo.
 
 **ZipMania no aparece en el menú contextual**
-En **Configuración → Menú del Explorador** activa **Añadir comprimir/extraer de ZipMania al menú contextual del Explorador**. En Windows 11 aparece en el menú principal; si no lo ves, busca en **Mostrar más opciones** (Mayús+F10).
+En **Configuración → General** activa **Usar menú contextual**. En Windows 11 aparece en el menú principal; si no lo ves, busca en **Mostrar más opciones** (Mayús+F10).
+
+**Acortar el menú contextual**
+En **Configuración → General** cambia **Estilo del menú contextual** a **En cascada** para agrupar los elementos de ZipMania en un submenú bajo ZipMania. El valor predeterminado, **Plano**, muestra los elementos directamente en el menú. (En Windows 11 se aplica al menú **Mostrar más opciones**.)
 
 **Abrir la carpeta del archivo / eliminar el archivo**
 Haz clic derecho en un espacio vacío de la lista para **Abrir carpeta contenedora** y **Eliminar archivo**. Tras revisar el contenido, puedes borrar un archivo que ya no necesitas sin salir de ZipMania.
+
+**Los nombres de archivos creados en otro país se ven mal**
+En los ZIP · EGG · ALZ con nombres en codificaciones antiguas, ZipMania detecta automáticamente el idioma de los nombres. Si aun así son difíciles de leer, elige Coreano · Japonés · Chino simplificado · Chino tradicional · Europeo occidental (DOS) · Cirílico (DOS) · Tailandés · Unicode (UTF-8) en **Codificación de nombres de archivo** de la barra de estado. La lista se vuelve a mostrar con esa codificación y los archivos se extraen con esos nombres. Esta opción solo aparece con ese tipo de archivos.
 
 **Manejar la lista con el teclado**
 Flechas · Re Pág/Av Pág · Inicio/Fin para moverte, Mayús para un rango, Ctrl+clic para añadir elementos sueltos, **Ctrl+A** para seleccionar todo, Intro para entrar en una carpeta o abrir un archivo, Esc para cerrar el cuadro de contraseña o de informe.
 
 **Modo oscuro e idioma**
-Ambos siguen a Windows por defecto. En **Configuración → General** elige el tema (Sistema · Claro · Oscuro) y el idioma (한국어 · English · 日本語 · 中文 · Русский · Italiano · Français · Español · العربية); los cambios se aplican al instante. El menú del Explorador usa el mismo idioma.
+Ambos siguen a Windows por defecto. En **Configuración → General** elige el tema (Sistema · Claro · Oscuro · Lavanda · Menta · Sepia · Rosa · Medianoche · Bosque) y el idioma (한국어 · English · 日本語 · 简体中文 · 繁體中文 · Deutsch · Français · Español · Italiano · Русский · العربية y más, 23 en total); los cambios se aplican al instante. El menú del Explorador usa el mismo idioma.
 
 **Scripts de copia de seguridad y Total Commander**
 Se incluyen dos ejecutables.
@@ -220,22 +230,24 @@ Todo se cambia en **Configuración** (botón más a la derecha de la barra) y se
 
 | Categoría | Elemento | Predeterminado |
 |---|---|---|
-| General | Tema (Sistema · Claro · Oscuro) | Sistema |
-| General | Idioma (Sistema + 9 idiomas) | Sistema |
-| Extracción | Crear una subcarpeta con el nombre del archivo | Activado |
-| Extracción | Eliminar el archivo tras una extracción correcta | Desactivado |
-| Extracción | Abrir la carpeta de destino tras extraer | Desactivado |
-| Extracción | Cerrar la ventana de extracción tras extraer | Desactivado |
-| Asociación de archivos | Extensiones que se abren en ZipMania con doble clic (zip · 7z · rar · tar · gz · tgz · bz2 · xz · egg · alz · cbz) | Asociadas por el instalador |
-| Menú del Explorador | Añadir comprimir/extraer de ZipMania al menú contextual del Explorador | Activado por el instalador |
+| General | Tema (Sistema · Claro · Oscuro · Lavanda · Menta · Sepia · Rosa · Medianoche · Bosque) | Sistema |
+| General | Idioma (Sistema + 23 idiomas) | Sistema |
+| General | Estilo del menú contextual (Plano · En cascada) | Plano |
+| General | Usar menú contextual | Activado por el instalador |
+| Compresión | Crear una subcarpeta con el nombre del archivo | Activado |
+| Compresión | Eliminar el archivo tras una extracción correcta | Desactivado |
+| Compresión | Abrir la carpeta de destino tras extraer | Desactivado |
+| Compresión | Cerrar la ventana de extracción tras extraer | Desactivado |
+| Asociaciones | Extensiones que se abren en ZipMania con doble clic (zip · 7z · rar · tar · gz · tgz · bz2 · xz · egg · alz · cbz) | Asociadas por el instalador |
 
-Las casillas **Cerrar ventana** y **Abrir carpeta** de las ventanas Nuevo archivo y Extraer recuerdan tu última elección.
+Las casillas **Cerrar ventana** y **Abrir carpeta** de las ventanas Nuevo archivo y Extraer recuerdan tu última elección. **Acerca de** muestra la versión y las licencias de código abierto.
 
 ## Requisitos
 
 - Windows 10 o Windows 11, **64 bits**
+- O macOS 12 o posterior (Intel · Apple Silicon)
 - No se necesita ningún runtime ni componente adicional.
-- Internet se usa solo para comprobar si hay una versión nueva. Comprimir y extraer funciona sin conexión.
+- Comprimir y extraer funciona sin conexión.
 
 ## Actualizaciones
 

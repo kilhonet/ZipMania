@@ -1,12 +1,12 @@
 # ZipMania
 
-**A fast, lightweight free archiver for Windows that opens 50+ archive formats and compresses to 7Z · ZIP · TAR.**
+**A fast, lightweight free archiver for Windows and macOS that opens 50+ archive formats and compresses to 7Z · ZIP · TAR.**
 
 English · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md)
 
 > This document is a translation. If anything differs, the [Korean version](README.ko.md) is authoritative.
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-0078D4)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64%20%7C%20macOS%2012%2B-0078D4)
 ![License](https://img.shields.io/badge/license-Freeware-brightgreen)
 ![Source](https://img.shields.io/badge/source-Apache%202.0-lightgrey)
 [![Download](https://img.shields.io/badge/download-kilho.net-orange)](https://down.kilho.net/zipmania?lang=en)
@@ -34,7 +34,8 @@ The Explorer right-click menu gives you one-click actions such as "Extract Here"
 - **Clean up after compressing** — verify the archive when done and delete the sources only if it passes.
 - **Explorer right-click menu** — Extract Here, Extract to *name*, Compress to *name*.zip, Compress each separately, Extract each to own folder.
 - **Command line** — `zm.exe` (console) and `ZipMania.exe` (progress window) for compress, extract, list and test. Accepts both 7-Zip and Bandizip option styles.
-- **Dark/light theme, 9 languages** — follows Windows by default, or choose your own.
+- **9 themes, 23 languages** — Light · Dark plus Lavender · Mint · Sepia · Pink · Midnight · Forest. Follows Windows by default, or choose your own.
+- **File name encoding** — ZIP · EGG · ALZ archives with legacy-encoded names are shown in the right language automatically, and you can also pick the encoding in the status bar.
 
 ## Download / Installation
 
@@ -42,8 +43,11 @@ The Explorer right-click menu gives you one-click actions such as "Extract Here"
 |---|---|
 | Installer | [Download](https://down.kilho.net/zipmania?lang=en) |
 | Portable (ZIP) | [Download](https://down.kilho.net/zipmania?lang=en&nosetup) |
+| macOS (dmg) | [Download](https://down.kilho.net/zipmania?lang=en&mac) |
 
-ZipMania can be used as a portable app: unzip anywhere and run `ZipMania.exe`. Settings are stored in `settings.toml` next to the executable, so they travel with it on a USB stick.
+ZipMania can be used as a portable app: unzip anywhere and run `ZipMania.exe`. Settings are stored next to the executable, so they travel with it on a USB stick.
+
+On macOS, open the dmg and drag ZipMania into the Applications folder. The screens and features are mostly the same; instead of the Explorer right-click menu you use Finder Quick Actions (**Compress with ZipMania** · **Extract with ZipMania**), and file associations are set in Finder's **Get Info**. Scan and the command-line tool are used on the Windows version.
 
 ## Usage
 
@@ -76,7 +80,7 @@ To do it straight from Explorer, use the right-click menu — see "How to…" be
 | **Verify** | Check the archive for damage (CRC) |
 | **Scan** | Scan inner files with your Windows antivirus (files under 10 MB) |
 | **Flat View** | Show every file in one list with its full path, ignoring folders |
-| **Settings** | Theme, language, extraction defaults, file associations, Explorer menu |
+| **Settings** | Theme, language, context menu, extraction defaults, file associations |
 
 - **Folder tree (upper left)** — click a folder to show its files on the right.
 - **Preview (lower left)** — appears when a single image file is selected.
@@ -90,7 +94,7 @@ To do it straight from Explorer, use the right-click menu — see "How to…" be
 Right-click an archive to get the ZipMania entries.
 - **Extract Here** — extracts into the archive's own folder without asking. Turn on **Close window** in the progress window to have it close as soon as it finishes.
 - **Extract to "name"** — creates a new folder named after the archive and extracts into it. Best for archives with many files.
-- **Extract with ZipMania…** — opens the window where you pick the destination and options.
+- **Extract with ZipMania** — opens the window where you pick the destination and options.
 - **Open with ZipMania** — look inside first.
 
 With **several archives selected**, **Extract Here** extracts them one after another, and **Extract each to own folder** puts each archive in a folder of its own name.
@@ -156,25 +160,31 @@ Click **[Verify]**: each file's expected and actual CRC are compared and shown i
 You are asked per file: **Overwrite** · **Skip** · **Rename**. Turn on **Apply to all remaining files** to use the same answer for the rest.
 
 **Extraction scattered files all over the folder**
-**Create a subfolder named after the archive** is on by default, so files go into a folder named after the archive. To extract directly, turn it off in the **Extract** window or in **Settings → Extraction**, or use Explorer's **Extract Here**.
+**Create a subfolder named after the archive** is on by default, so files go into a folder named after the archive. To extract directly, turn it off in the **Extract** window or in **Settings → Compression**, or use Explorer's **Extract Here**.
 
 **Delete the archive and open the folder when done**
-In **Settings → Extraction** turn on **Delete the archive after successful extraction**, **Open destination folder after extraction** and **Close the extract window after extraction**. They can also be changed in the Extract window each time. The archive is deleted only when extraction succeeded.
+In **Settings → Compression** turn on **Delete the archive after successful extraction**, **Open destination folder after extraction** and **Close the extract window after extraction**. They can also be changed in the Extract window each time. The archive is deleted only when extraction succeeded.
 
 **Make double-click open archives in ZipMania**
-Check the extensions in **Settings → File Association**. If another program already owns an extension, it shows **[Not applied]**; click it to open Windows' default-app picker and choose ZipMania. When ZipMania opens an archive and shows "Make ZipMania the default app for … files?" at the top, you can switch right there.
+Check the extensions in **Settings → Associations**. If another program already owns an extension, it shows **[Not applied]**; click it to open Windows' default-app picker and choose ZipMania. **[Open Windows default apps settings]** lets you choose in Windows Settings directly. When ZipMania opens an archive and shows "Make ZipMania the default app for … files?" at the top, you can switch right there.
 
 **ZipMania is missing from the right-click menu**
-In **Settings → Explorer Menu** turn on **Add ZipMania compress/extract to the Explorer right-click menu**. On Windows 11 it appears in the main menu; if you do not see it, look under **Show more options** (Shift+F10).
+In **Settings → General** turn on **Use context menu**. On Windows 11 it appears in the main menu; if you do not see it, look under **Show more options** (Shift+F10).
+
+**Keep the right-click menu short**
+In **Settings → General** set **Context menu style** to **Cascading** to group ZipMania's items in a submenu under ZipMania. The default, **Flat**, shows the items directly in the menu. (On Windows 11 this applies to the **Show more options** menu.)
 
 **Open the archive's folder / delete the archive**
 Right-click an empty spot in the list for **Open Containing Folder** and **Delete Archive**. After checking the contents you can delete an archive you no longer need without leaving ZipMania.
+
+**File names from another country look wrong**
+For ZIP · EGG · ALZ archives with legacy-encoded names, ZipMania detects the names' language automatically. If the names are still hard to read, pick one of Korean · Japanese · Chinese Simplified · Chinese Traditional · Western European (DOS) · Cyrillic (DOS) · Thai · Unicode (UTF-8) under **File name encoding** in the status bar. The list is shown again in that encoding, and files are extracted with those names. This choice appears only for such archives.
 
 **Drive the list with the keyboard**
 Arrow keys · Page Up/Down · Home/End to move, Shift for a range, Ctrl-click to add single items, **Ctrl+A** to select all, Enter to enter a folder or open a file, Esc to close the password or report dialog.
 
 **Dark mode and language**
-Both follow Windows by default. In **Settings → General** choose the theme (System · Light · Dark) and the language (한국어 · English · 日本語 · 中文 · Русский · Italiano · Français · Español · العربية); changes apply immediately. The Explorer menu uses the same language.
+Both follow Windows by default. In **Settings → General** choose the theme (System · Light · Dark · Lavender · Mint · Sepia · Pink · Midnight · Forest) and the language (English · 한국어 · 日本語 · 简体中文 · 繁體中文 · Deutsch · Français · Español · Italiano · Русский · العربية and more, 23 in all); changes apply immediately. The Explorer menu uses the same language.
 
 **Backup scripts and Total Commander**
 Two executables are provided.
@@ -220,22 +230,24 @@ Everything is changed in **Settings** (rightmost toolbar button) and saved immed
 
 | Category | Item | Default |
 |---|---|---|
-| General | Theme (System · Light · Dark) | System |
-| General | Language (System + 9 languages) | System |
-| Extraction | Create a subfolder named after the archive | On |
-| Extraction | Delete the archive after successful extraction | Off |
-| Extraction | Open destination folder after extraction | Off |
-| Extraction | Close the extract window after extraction | Off |
-| File Association | Extensions opened in ZipMania by double-click (zip · 7z · rar · tar · gz · tgz · bz2 · xz · egg · alz · cbz) | Associated by the installer |
-| Explorer Menu | Add ZipMania compress/extract to the Explorer right-click menu | Enabled by the installer |
+| General | Theme (System · Light · Dark · Lavender · Mint · Sepia · Pink · Midnight · Forest) | System |
+| General | Language (System + 23 languages) | System |
+| General | Context menu style (Flat · Cascading) | Flat |
+| General | Use context menu | Enabled by the installer |
+| Compression | Create a subfolder named after the archive | On |
+| Compression | Delete the archive after successful extraction | Off |
+| Compression | Open destination folder after extraction | Off |
+| Compression | Close the extract window after extraction | Off |
+| Associations | Extensions opened in ZipMania by double-click (zip · 7z · rar · tar · gz · tgz · bz2 · xz · egg · alz · cbz) | Associated by the installer |
 
-The **Close window** and **Open folder** checkboxes in the New Archive and Extract windows remember your last choice.
+The **Close window** and **Open folder** checkboxes in the New Archive and Extract windows remember your last choice. **About** shows the version and open-source licenses.
 
 ## Requirements
 
 - Windows 10 or Windows 11, **64-bit**
+- Or macOS 12 or later (Intel · Apple Silicon)
 - No additional runtime or components are needed.
-- Internet access is used only to check for a new version. Compression and extraction work offline.
+- Compression and extraction work offline.
 
 ## Updates
 

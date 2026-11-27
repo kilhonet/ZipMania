@@ -1,12 +1,12 @@
 # ZipMania
 
-**Um compactador gratuito para Windows, rápido e leve, que abre mais de 50 formatos e compacta em 7Z · ZIP · TAR.**
+**Um compactador gratuito para Windows e macOS, rápido e leve, que abre mais de 50 formatos e compacta em 7Z · ZIP · TAR.**
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · Português (Brasil) · [Français](README.fr.md)
 
 > Este documento é uma tradução. Em caso de divergência, prevalece a [versão em coreano](README.ko.md).
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-0078D4)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64%20%7C%20macOS%2012%2B-0078D4)
 ![License](https://img.shields.io/badge/license-Freeware-brightgreen)
 ![Source](https://img.shields.io/badge/source-Apache%202.0-lightgrey)
 [![Download](https://img.shields.io/badge/download-kilho.net-orange)](https://down.kilho.net/zipmania?lang=pt)
@@ -34,7 +34,8 @@ O menu de contexto do Explorador oferece ações de um clique, como "Extrair aqu
 - **Limpeza após compactar** — verifica o arquivo ao terminar e exclui os originais só se ele passar.
 - **Menu de contexto do Explorador** — Extrair aqui, Extrair em *nome*, Compactar em *nome*.zip, Compactar cada um separadamente, Extrair cada um em sua pasta.
 - **Linha de comando** — `zm.exe` (console) e `ZipMania.exe` (janela de progresso) para compactar, extrair, listar e testar. Aceita a sintaxe de opções do 7-Zip e do Bandizip.
-- **Tema claro/escuro, 9 idiomas** — segue o Windows por padrão, ou escolha o seu.
+- **9 temas, 23 idiomas** — Claro · Escuro e também Lavanda · Menta · Sépia · Rosa · Meia-noite · Floresta. Segue o Windows por padrão, ou escolha o seu.
+- **Codificação dos nomes de arquivo** — arquivos ZIP · EGG · ALZ com nomes em codificações antigas aparecem no idioma certo automaticamente, e você também pode escolher a codificação na barra de status.
 
 ## Download / Instalação
 
@@ -42,8 +43,11 @@ O menu de contexto do Explorador oferece ações de um clique, como "Extrair aqu
 |---|---|
 | Instalador | [Baixar](https://down.kilho.net/zipmania?lang=pt) |
 | Portátil (ZIP) | [Baixar](https://down.kilho.net/zipmania?lang=pt&nosetup) |
+| macOS (dmg) | [Baixar](https://down.kilho.net/zipmania?lang=pt&mac) |
 
-O ZipMania pode ser usado como aplicativo portátil: descompacte em qualquer lugar e execute `ZipMania.exe`. As configurações ficam em `settings.toml` ao lado do executável, então acompanham você em um pen drive.
+O ZipMania pode ser usado como aplicativo portátil: descompacte em qualquer lugar e execute `ZipMania.exe`. As configurações ficam ao lado do executável, então acompanham você em um pen drive.
+
+No macOS, abra o dmg e arraste o ZipMania para a pasta Aplicativos. As telas e funções são quase as mesmas; no lugar do menu de contexto do Explorador você usa as Ações Rápidas do Finder (**Compactar com o ZipMania** · **Extrair com o ZipMania**), e as associações de arquivo são definidas em **Obter Informações** do Finder. A verificação de segurança e a linha de comando são usadas na versão para Windows.
 
 ## Como usar
 
@@ -76,7 +80,7 @@ Para fazer isso direto no Explorador, use o menu de contexto — veja "Como…" 
 | **Verificar** | Checar se o arquivo está danificado (CRC) |
 | **Analisar** | Analisar os arquivos internos com o antivírus do Windows (arquivos com menos de 10 MB) |
 | **Visão plana** | Mostrar todos os arquivos em uma única lista com o caminho completo, sem pastas |
-| **Configurações** | Tema, idioma, padrões de extração, associações de arquivo, menu do Explorador |
+| **Configurações** | Tema, idioma, menu de contexto, padrões de extração, associações de arquivo |
 
 - **Árvore de pastas (superior esquerdo)** — clique em uma pasta para ver seus arquivos à direita.
 - **Pré-visualização (inferior esquerdo)** — aparece quando um único arquivo de imagem está selecionado.
@@ -90,7 +94,7 @@ Para fazer isso direto no Explorador, use o menu de contexto — veja "Como…" 
 Clique com o botão direito em um arquivo compactado para ver as entradas do ZipMania.
 - **Extrair aqui** — extrai na própria pasta do arquivo sem perguntar. Ative **Fechar janela** na janela de progresso para que ela feche assim que terminar.
 - **Extrair em "nome"** — cria uma nova pasta com o nome do arquivo e extrai nela. Ideal para arquivos com muitos itens.
-- **Extrair com ZipMania…** — abre a janela onde você escolhe o destino e as opções.
+- **Extrair com o ZipMania** — abre a janela onde você escolhe o destino e as opções.
 - **Abrir com ZipMania** — veja o conteúdo primeiro.
 
 Com **vários arquivos selecionados**, **Extrair aqui** extrai um após o outro, e **Extrair cada um em sua pasta** coloca cada arquivo em uma pasta com o próprio nome.
@@ -156,25 +160,31 @@ Clique em **[Verificar]**: o CRC esperado e o real de cada arquivo são comparad
 Você é perguntado por arquivo: **Sobrescrever** · **Pular** · **Renomear**. Ative **Aplicar a todos os arquivos restantes** para usar a mesma resposta no resto.
 
 **A extração espalhou arquivos pela pasta**
-**Criar uma subpasta com o nome do arquivo** vem ativado por padrão, então os arquivos vão para uma pasta com o nome do arquivo compactado. Para extrair diretamente, desative na janela **Extrair** ou em **Configurações → Extração**, ou use **Extrair aqui** do Explorador.
+**Criar uma subpasta com o nome do arquivo** vem ativado por padrão, então os arquivos vão para uma pasta com o nome do arquivo compactado. Para extrair diretamente, desative na janela **Extrair** ou em **Configurações → Compactação**, ou use **Extrair aqui** do Explorador.
 
 **Excluir o arquivo e abrir a pasta ao terminar**
-Em **Configurações → Extração** ative **Excluir o arquivo após extração bem-sucedida**, **Abrir a pasta de destino após extrair** e **Fechar a janela de extração após extrair**. Também podem ser alterados na janela Extrair a cada vez. O arquivo só é excluído quando a extração foi bem-sucedida.
+Em **Configurações → Compactação** ative **Excluir o arquivo após extração bem-sucedida**, **Abrir a pasta de destino após extrair** e **Fechar a janela de extração após extrair**. Também podem ser alterados na janela Extrair a cada vez. O arquivo só é excluído quando a extração foi bem-sucedida.
 
 **Fazer o clique duplo abrir arquivos no ZipMania**
-Marque as extensões em **Configurações → Associação de arquivos**. Se outro programa já for dono de uma extensão, aparece **[Não aplicado]**; clique para abrir o seletor de aplicativos padrão do Windows e escolher o ZipMania. Quando o ZipMania abre um arquivo e mostra no topo "Tornar o ZipMania o aplicativo padrão para arquivos …?", você pode trocar ali mesmo.
+Marque as extensões em **Configurações → Associações**. Se outro programa já for dono de uma extensão, aparece **[Não aplicado]**; clique para abrir o seletor de aplicativos padrão do Windows e escolher o ZipMania. **[Abrir configurações de aplicativos padrão do Windows]** permite escolher direto nas Configurações do Windows. Quando o ZipMania abre um arquivo e mostra no topo "Tornar o ZipMania o aplicativo padrão para arquivos …?", você pode trocar ali mesmo.
 
 **O ZipMania não aparece no menu de contexto**
-Em **Configurações → Menu do Explorador** ative **Adicionar compactar/extrair do ZipMania ao menu de contexto do Explorador**. No Windows 11 ele aparece no menu principal; se não o vir, procure em **Mostrar mais opções** (Shift+F10).
+Em **Configurações → Geral** ative **Usar menu de contexto**. No Windows 11 ele aparece no menu principal; se não o vir, procure em **Mostrar mais opções** (Shift+F10).
+
+**Deixar o menu de contexto mais curto**
+Em **Configurações → Geral** mude **Estilo do menu de contexto** para **Em cascata** para agrupar os itens do ZipMania em um submenu sob ZipMania. O padrão, **Plano**, mostra os itens direto no menu. (No Windows 11 isso vale para o menu **Mostrar mais opções**.)
 
 **Abrir a pasta do arquivo / excluir o arquivo**
 Clique com o botão direito em um espaço vazio da lista para **Abrir pasta do arquivo** e **Excluir arquivo**. Depois de conferir o conteúdo, você pode excluir um arquivo de que não precisa mais sem sair do ZipMania.
+
+**Nomes de arquivos criados em outro país aparecem estranhos**
+Em arquivos ZIP · EGG · ALZ com nomes em codificações antigas, o ZipMania detecta automaticamente o idioma dos nomes. Se ainda estiverem difíceis de ler, escolha Coreano · Japonês · Chinês simplificado · Chinês tradicional · Europeu ocidental (DOS) · Cirílico (DOS) · Tailandês · Unicode (UTF-8) em **Codificação dos nomes de arquivo** na barra de status. A lista é exibida de novo nessa codificação, e os arquivos são extraídos com esses nomes. Essa opção só aparece para esse tipo de arquivo.
 
 **Controlar a lista pelo teclado**
 Setas · Page Up/Down · Home/End para mover, Shift para um intervalo, Ctrl+clique para adicionar itens avulsos, **Ctrl+A** para selecionar tudo, Enter para entrar em uma pasta ou abrir um arquivo, Esc para fechar a caixa de senha ou de relatório.
 
 **Modo escuro e idioma**
-Ambos seguem o Windows por padrão. Em **Configurações → Geral** escolha o tema (Sistema · Claro · Escuro) e o idioma (한국어 · English · 日本語 · 中文 · Русский · Italiano · Français · Español · العربية); as alterações se aplicam na hora. O menu do Explorador usa o mesmo idioma.
+Ambos seguem o Windows por padrão. Em **Configurações → Geral** escolha o tema (Sistema · Claro · Escuro · Lavanda · Menta · Sépia · Rosa · Meia-noite · Floresta) e o idioma (한국어 · English · 日本語 · 简体中文 · 繁體中文 · Deutsch · Français · Español · Italiano · Русский · العربية e outros, 23 no total); as alterações se aplicam na hora. O menu do Explorador usa o mesmo idioma.
 
 **Scripts de backup e Total Commander**
 Dois executáveis são fornecidos.
@@ -220,22 +230,24 @@ Tudo é alterado em **Configurações** (botão mais à direita da barra) e salv
 
 | Categoria | Item | Padrão |
 |---|---|---|
-| Geral | Tema (Sistema · Claro · Escuro) | Sistema |
-| Geral | Idioma (Sistema + 9 idiomas) | Sistema |
-| Extração | Criar uma subpasta com o nome do arquivo | Ligado |
-| Extração | Excluir o arquivo após extração bem-sucedida | Desligado |
-| Extração | Abrir a pasta de destino após extrair | Desligado |
-| Extração | Fechar a janela de extração após extrair | Desligado |
-| Associação de arquivos | Extensões abertas no ZipMania com clique duplo (zip · 7z · rar · tar · gz · tgz · bz2 · xz · egg · alz · cbz) | Associadas pelo instalador |
-| Menu do Explorador | Adicionar compactar/extrair do ZipMania ao menu de contexto do Explorador | Ativado pelo instalador |
+| Geral | Tema (Sistema · Claro · Escuro · Lavanda · Menta · Sépia · Rosa · Meia-noite · Floresta) | Sistema |
+| Geral | Idioma (Sistema + 23 idiomas) | Sistema |
+| Geral | Estilo do menu de contexto (Plano · Em cascata) | Plano |
+| Geral | Usar menu de contexto | Ativado pelo instalador |
+| Compactação | Criar uma subpasta com o nome do arquivo | Ligado |
+| Compactação | Excluir o arquivo após extração bem-sucedida | Desligado |
+| Compactação | Abrir a pasta de destino após extrair | Desligado |
+| Compactação | Fechar a janela de extração após extrair | Desligado |
+| Associações | Extensões abertas no ZipMania com clique duplo (zip · 7z · rar · tar · gz · tgz · bz2 · xz · egg · alz · cbz) | Associadas pelo instalador |
 
-As caixas **Fechar janela** e **Abrir pasta** das janelas Novo arquivo e Extrair lembram sua última escolha.
+As caixas **Fechar janela** e **Abrir pasta** das janelas Novo arquivo e Extrair lembram sua última escolha. **Sobre** mostra a versão e as licenças de código aberto.
 
 ## Requisitos
 
 - Windows 10 ou Windows 11, **64 bits**
+- Ou macOS 12 ou posterior (Intel · Apple Silicon)
 - Nenhum runtime ou componente adicional é necessário.
-- A Internet é usada apenas para verificar se há uma nova versão. Compactar e extrair funcionam offline.
+- Compactar e extrair funcionam offline.
 
 ## Atualizações
 
